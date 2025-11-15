@@ -1,31 +1,71 @@
+# Temenos CSD L3 Projects
 
-# Contributing
+This repository contains Temenos T24 L3 (Level 3) Java extensibility projects with integrated CI/CD pipelines.
 
-This project welcomes contributions and suggestions.  Most contributions require you to agree to a
-Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us
-the rights to use your contribution. For details, visit https://cla.microsoft.com.
+## Projects
 
-When you submit a pull request, a CLA-bot will automatically determine whether you need to provide
-a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the instructions
-provided by the bot. You will only need to do this once across all repos using our CLA.
+- **csd-tmb-bulkpay**: Bulk payment file processing service using T24 ServiceLifecycle hooks
 
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or
-contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+## Getting Started
 
-# Legal Notices
+### Prerequisites
 
-Microsoft and any contributors grant you a license to the Microsoft documentation and other content
-in this repository under the [Creative Commons Attribution 4.0 International Public License](https://creativecommons.org/licenses/by/4.0/legalcode),
-see the [LICENSE](LICENSE) file, and grant you a license to any code in the repository under the [MIT License](https://opensource.org/licenses/MIT), see the
-[LICENSE-CODE](LICENSE-CODE) file.
+- Java 8 or higher
+- Maven 3.6+
+- Temenos T24 R24 installation (for deployment)
+- Access to Temenos API libraries
 
-Microsoft, Windows, Microsoft Azure and/or other Microsoft products and services referenced in the documentation
-may be either trademarks or registered trademarks of Microsoft in the United States and/or other countries.
-The licenses for this project do not grant you rights to use any Microsoft names, logos, or trademarks.
-Microsoft's general trademark guidelines can be found at http://go.microsoft.com/fwlink/?LinkID=254653.
+### Building
 
-Privacy information can be found at https://privacy.microsoft.com/en-us/
+```bash
+# Build all projects
+mvn clean install
 
-Microsoft and any contributors reserve all others rights, whether under their respective copyrights, patents,
-or trademarks, whether by implication, estoppel or otherwise.
+# Build specific project
+cd l3-projects/csd-tmb-bulkpay
+mvn clean package
+```
+
+### Running Tests
+
+```bash
+# Run all tests
+mvn test
+
+# Generate coverage report
+mvn jacoco:report
+```
+
+## Project Structure
+
+```
+.
+├── l3-projects/           # L3 extensibility projects
+│   └── csd-tmb-bulkpay/  # Bulk payment processing
+├── docs/                  # Documentation
+├── lib/                   # Library references
+└── .github/workflows/     # CI/CD pipelines
+```
+
+## Documentation
+
+- [Development Guide](docs/development-guide.md)
+- [Deployment Guide](docs/deployment-guide.md)
+
+## CI/CD
+
+This repository uses GitHub Actions for:
+- **Maven Build**: Automated builds on Java 8 & 11
+- **CodeQL**: Security scanning
+- **SonarQube**: Code quality analysis
+
+## License
+
+See [LICENSE](LICENSE) and [LICENSE-CODE](LICENSE-CODE)
+
+## Contributing
+
+1. Create feature branch from `develop`
+2. Make changes with tests
+3. Submit pull request
+4. Ensure CI/CD passes

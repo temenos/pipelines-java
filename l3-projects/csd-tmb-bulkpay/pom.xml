@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/maven-v4_0_0.xsd">
+    
+    <modelVersion>4.0.0</modelVersion>
+    
+    <parent>
+        <groupId>com.temenos.csd</groupId>
+        <artifactId>temenos-l3-projects-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+    
+    <artifactId>csd-tmb-bulkpay</artifactId>
+    <packaging>jar</packaging>
+    
+    <n>CSD TMB Bulk Payment Processing</n>
+    <description>Temenos T24 ServiceLifecycle hook for bulk payment file processing</description>
+    
+    <properties>
+        <sonar.projectKey>csd-tmb-bulkpay</sonar.projectKey>
+        <sonar.projectName>CSD TMB BulkPayments</sonar.projectName>
+    </properties>
+    
+    <dependencies>
+        <!-- Temenos T24 API Libraries (provided by T24 runtime) -->
+        <!-- 
+        NOTE: These dependencies must be installed to your local Maven repository
+        or available in your corporate Maven repository (Nexus/Artifactory)
+        
+        To install locally:
+        mvn install:install-file -Dfile=<path-to-jar> -DgroupId=com.temenos.t24 \
+            -DartifactId=t24-api -Dversion=R24 -Dpackaging=jar
+        -->
+        
+        <!-- Uncomment when Temenos libraries are available -->
+        <!--
+        <dependency>
+            <groupId>com.temenos.t24</groupId>
+            <artifactId>t24-api</artifactId>
+            <version>${t24.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.temenos.t24</groupId>
+            <artifactId>tafj-api</artifactId>
+            <version>${t24.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.temenos.t24.custom</groupId>
+            <artifactId>CSD_TmbBulkPaymentTables</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.temenos.t24.custom</groupId>
+            <artifactId>CSD_TmbInterfaceTables</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        -->
+        
+        <!-- Testing Dependencies -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <build>
+        <finalName>${project.artifactId}-${project.version}</finalName>
+        
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+            
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+            
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
